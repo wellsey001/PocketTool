@@ -1,5 +1,13 @@
 # Changes
 
+## Android 1.0
+
+- New: PocketTool for Android. The same five apps and all their tools, laid out for a phone: a top bar with a back button, app tiles, tool grids and large buttons.
+- Share photos, PDFs, videos and spreadsheets to PocketTool from any app, or use "Open with".
+- Saved files go to Pictures, Movies, Music or Download, in a PocketTool folder, with a Share button after saving.
+- Works offline: the libraries and video engine are built in; the AI background remover downloads its model the first time it's used.
+- Checks GitHub for new Android versions.
+
 ## 2.2.2
 
 - Fixed: Reel's tools stopped with "failed to import ffmpeg-core.js". The video engine now loads the build of its core that its worker expects (ESM), with the older build kept as a fallback. The desktop app bundles the ESM build.

@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.PocketTool" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/pt_bg</item>
+        <item name="android:statusBarColor">@color/pt_side</item>
+        <item name="android:navigationBarColor">@color/pt_bg</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:colorAccent">@color/pt_indigo</item>
+    </style>
+</resources>

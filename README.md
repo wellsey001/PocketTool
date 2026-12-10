@@ -37,6 +37,7 @@ Get the latest version from the [Releases page](../../releases):
 
 - **Windows**: `PocketTool-Setup-x.y.z.exe` installs the whole family, with a desktop shortcut for PocketTool and a Start menu entry for each app (PocketTool Lens, PocketTool Folio and so on). Each app opens in its own window with its own taskbar icon. `PocketTool-x.y.z-portable.exe` runs without installing.
 - **Folio on its own (Windows)**: `Folio-Setup-x.y.z.exe` installs just Folio, the PDF app, as a standalone program with its own Start menu entry, desktop shortcut and taskbar icon. It's small, needs nothing else installed, and checks for Folio updates. `Folio-x.y.z-portable.exe` runs without installing.
+- **Android**: on your phone, open the [Releases page](../../releases), find the newest **PocketTool for Android** release, and tap **PocketTool.apk** to install it (allow your browser to install apps if asked). PocketTool then appears in your phone's **Share** menu, so you can send a photo, PDF or video straight to it from your gallery or Files. Saved files go to Pictures, Movies, Music or Download, in a **PocketTool** folder.
 - **Linux** (including Bazzite and Steam Deck): `PocketTool-x.y.z.AppImage`. Open it with [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever) to add it to your app menu, or mark it as executable and double-click it. It opens the PocketTool launcher; to start straight in one app, run it with `--app=lens` (or `folio`, `reel`, `kit`, `cloak`).
 
 The first time you open the desktop app, it asks whether to download the **extra packages**: the AI models for Lens's background remover. That's about 670 MB on a computer with a graphics card, or about 270 MB without one, since only the matching versions are downloaded. They're checked against Hugging Face's published fingerprints, kept on your computer, and resume if a download is interrupted. Say "Not now" and Lens asks again when you use the background remover; you can also download or remove them from the **Extra packages** section of the launcher, or **Help > Extra packages…**.
@@ -93,6 +94,7 @@ app/icons/                   each app's window icon
 build/app-icons/             each app's Windows icon (for the Start menu and taskbar)
 build/installer.nsh          adds the Start menu entry for each app
 folio.builder.json           build settings for Folio on its own (Folio-Setup.exe)
+android/                     the Android app: runs app/index.html with the libraries bundled (built by .github/workflows/android.yml)
 offline.js                   maps library, model and font addresses to bundled files
 scripts/fetch-offline.mjs    downloads everything into offline/ (run with npm run fetch)
 scripts/offline-manifest.json  the list of libraries, models and fonts to bundle

@@ -549,6 +549,38 @@
   .pkgrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; box-shadow: var(--shadow); }
   .pkgrow b { display: block; font-weight: 600; }
   .pkgrow span { display: block; color: var(--muted); font-size: .9rem; margin-top: 2px; }
+  /* ===== Android app ===== */
+  body.android .side, body.android .topbar, body.android .scrim, body.android #launchHead, body.android .sideupd, body.android .appswitch { display: none !important; }
+  body.android .shell { grid-template-columns: minmax(0, 1fr) !important; }
+  body.android main { padding-top: 16px; }
+  .mbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 6px; min-height: 60px; padding: 6px 12px 6px 4px; background: var(--side); color: #fff; }
+  .mback { width: 48px; height: 48px; border: 0; background: none; color: #fff; display: flex; align-items: center; justify-content: center; border-radius: 12px; }
+  .mback svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .mback[aria-hidden="true"] { visibility: hidden; width: 8px; }
+  .micon { width: 36px; height: 36px; border-radius: 9px; flex: none; }
+  .mtitles { min-width: 0; margin-left: 6px; }
+  .mtitles b { display: block; font-size: 1.12rem; font-weight: 650; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mtitles span { display: block; font-size: .8rem; color: var(--side-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.android .phead { display: block; margin-bottom: 14px; }
+  body.android .phead .picon, body.android .phead h2 { display: none; }
+  body.android .phead .sub { margin: 0; font-size: .9rem; }
+  body.android #h-home { font-size: 1.35rem; }
+  body.android .appcards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  body.android .appcard { padding: 14px; gap: 0; cursor: pointer; border-radius: 18px; }
+  body.android .appcard .ah { flex-direction: column; align-items: flex-start; gap: 10px; }
+  body.android .appcard .ah svg { width: 46px; height: 46px; }
+  body.android .appcard .ah span { font-weight: 500; color: var(--muted) !important; }
+  body.android .appcard p, body.android .appcard .appopen { display: none; }
+  body.android .appcards .appcard:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  body.android .appcards .appcard:last-child:nth-child(odd) .ah { flex-direction: row; align-items: center; gap: 12px; }
+  body.android #hAll .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.android #hAll .card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 96px; border-radius: 16px; }
+  body.android #hAll .card small { display: none; }
+  body.android .go { min-height: 50px; border-radius: 14px; }
+  .mfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 22px; color: var(--muted); font-size: .86rem; }
+  .msnack { position: fixed; left: 12px; right: 12px; bottom: 16px; z-index: 40; display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 16px; border-radius: 14px; background: #18203A; color: #fff; box-shadow: 0 8px 28px rgba(0,0,0,.3); font-size: .92rem; }
+  .msnack span { flex: 1; }
+  .msnack button { font: inherit; font-weight: 600; color: #fff; background: rgba(255,255,255,.14); border: 0; border-radius: 10px; min-height: 44px; padding: 0 16px; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -559,6 +591,12 @@
       <path d="M15 25.5 H49 V39.5 C49 47.5 41.5 52.6 32 55 C22.5 52.6 15 47.5 15 39.5 Z" fill="#FFFFFF"/>
       <path d="M19.2 29.6 H44.8 V39.4 C44.8 45.2 39.4 49.3 32 51.2 C24.6 49.3 19.2 45.2 19.2 39.4 Z" fill="none" stroke="#2C3C9E" stroke-opacity=".34" stroke-width="1.6" stroke-dasharray="2.4 2.2" stroke-linecap="round"/>
       <circle cx="18.6" cy="29" r="1.9" fill="#E0A93E"/><circle cx="45.4" cy="29" r="1.9" fill="#E0A93E"/></symbol><symbol id="pt-logo-lens" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0E7490"/><circle cx="32" cy="20" r="10.5" fill="#CFFAFE"/><circle cx="32" cy="20" r="5.5" fill="#155E75"/><circle cx="29.6" cy="17.6" r="1.7" fill="#FFFFFF"/><path d="M15 25.5 H49 V39.5 C49 47.5 41.5 52.6 32 55 C22.5 52.6 15 47.5 15 39.5 Z" fill="#FFFFFF"/><path d="M19.2 29.6 H44.8 V39.4 C44.8 45.2 39.4 49.3 32 51.2 C24.6 49.3 19.2 45.2 19.2 39.4 Z" fill="none" stroke="#0E7490" stroke-opacity=".4" stroke-width="1.6" stroke-dasharray="2.4 2.2" stroke-linecap="round"/><circle cx="18.6" cy="29" r="1.9" fill="#E0A93E"/><circle cx="45.4" cy="29" r="1.9" fill="#E0A93E"/></symbol><symbol id="pt-logo-folio" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#B4233C"/><g transform="rotate(-9 30 20)"><rect x="19" y="6" width="22" height="27" rx="2" fill="#FBD5DC"/></g><rect x="24" y="8" width="22" height="27" rx="2" fill="#FFF1F3"/><path d="M28 14 H42 M28 18.5 H42 M28 23 H37" stroke="#B4233C" stroke-width="1.8" stroke-linecap="round"/><path d="M15 25.5 H49 V39.5 C49 47.5 41.5 52.6 32 55 C22.5 52.6 15 47.5 15 39.5 Z" fill="#FFFFFF"/><path d="M19.2 29.6 H44.8 V39.4 C44.8 45.2 39.4 49.3 32 51.2 C24.6 49.3 19.2 45.2 19.2 39.4 Z" fill="none" stroke="#B4233C" stroke-opacity=".4" stroke-width="1.6" stroke-dasharray="2.4 2.2" stroke-linecap="round"/><circle cx="18.6" cy="29" r="1.9" fill="#E0A93E"/><circle cx="45.4" cy="29" r="1.9" fill="#E0A93E"/></symbol><symbol id="pt-logo-reel" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#6D28D9"/><circle cx="32" cy="20" r="11.5" fill="#EDE9FE"/><circle cx="32" cy="13.5" r="2.6" fill="#6D28D9"/><circle cx="25.5" cy="20" r="2.6" fill="#6D28D9"/><circle cx="38.5" cy="20" r="2.6" fill="#6D28D9"/><circle cx="32" cy="20" r="1.6" fill="#6D28D9"/><path d="M15 25.5 H49 V39.5 C49 47.5 41.5 52.6 32 55 C22.5 52.6 15 47.5 15 39.5 Z" fill="#FFFFFF"/><path d="M19.2 29.6 H44.8 V39.4 C44.8 45.2 39.4 49.3 32 51.2 C24.6 49.3 19.2 45.2 19.2 39.4 Z" fill="none" stroke="#6D28D9" stroke-opacity=".4" stroke-width="1.6" stroke-dasharray="2.4 2.2" stroke-linecap="round"/><circle cx="18.6" cy="29" r="1.9" fill="#E0A93E"/><circle cx="45.4" cy="29" r="1.9" fill="#E0A93E"/></symbol><symbol id="pt-logo-kit" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#B45309"/><g transform="rotate(-20 32 22)"><rect x="29.5" y="13" width="5" height="23" rx="2" fill="#FEF3C7"/><circle cx="32" cy="11.5" r="7.5" fill="#FEF3C7"/><rect x="30" y="2.5" width="4" height="8" fill="#B45309"/></g><path d="M15 25.5 H49 V39.5 C49 47.5 41.5 52.6 32 55 C22.5 52.6 15 47.5 15 39.5 Z" fill="#FFFFFF"/><path d="M19.2 29.6 H44.8 V39.4 C44.8 45.2 39.4 49.3 32 51.2 C24.6 49.3 19.2 45.2 19.2 39.4 Z" fill="none" stroke="#B45309" stroke-opacity=".4" stroke-width="1.6" stroke-dasharray="2.4 2.2" stroke-linecap="round"/><circle cx="18.6" cy="29" r="1.9" fill="#E0A93E"/><circle cx="45.4" cy="29" r="1.9" fill="#E0A93E"/></symbol><symbol id="pt-logo-cloak" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#15803D"/><path d="M24.5 27 V19.5 a7.5 7.5 0 0 1 15 0 V27" fill="none" stroke="#DCFCE7" stroke-width="4.2" stroke-linecap="round"/><path d="M15 25.5 H49 V39.5 C49 47.5 41.5 52.6 32 55 C22.5 52.6 15 47.5 15 39.5 Z" fill="#FFFFFF"/><path d="M19.2 29.6 H44.8 V39.4 C44.8 45.2 39.4 49.3 32 51.2 C24.6 49.3 19.2 45.2 19.2 39.4 Z" fill="none" stroke="#15803D" stroke-opacity=".4" stroke-width="1.6" stroke-dasharray="2.4 2.2" stroke-linecap="round"/><circle cx="18.6" cy="29" r="1.9" fill="#E0A93E"/><circle cx="45.4" cy="29" r="1.9" fill="#E0A93E"/><circle cx="32" cy="37" r="2.8" fill="#15803D"/><rect x="31" y="38" width="2" height="6" rx="1" fill="#15803D"/></symbol><symbol id="pt-logo-s" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#2C3C9E"/><g transform="translate(24.5 37) rotate(-15)"><path d="M-2.2 6 V-23 H2.2 V6 Z M-2.2 -23 L-3.4 -31 H3.4 L2.2 -23 Z" fill="#B9C5FF"/></g><g transform="translate(38 37) rotate(13)"><rect x="-5" y="-16" width="10" height="22" fill="#E0A93E"/><path d="M-5 -16 H5 L0 -29 Z" fill="#F7DEAE"/><path d="M-1.8 -24.4 H1.8 L0 -29 Z" fill="#18203A"/></g><path d="M12.5 24 H51.5 V39.5 C51.5 48.5 43 54 32 57 C21 54 12.5 48.5 12.5 39.5 Z" fill="#FFFFFF"/></symbol></defs></svg>
+<header class="mbar" id="mbar" hidden>
+  <button type="button" class="mback" id="mBack" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <svg class="micon" viewBox="0 0 64 64" aria-hidden="true"><use id="mIconUse" href="#pt-logo"/></svg>
+  <div class="mtitles"><b id="mTitle">PocketTool</b><span id="mSub">Everyday file tools</span></div>
+</header>
+<div class="msnack" id="mSnack" role="status" hidden><span id="mSnackMsg"></span><button type="button" id="mSnackShare">Share</button></div>
 <div class="shell">
   <aside class="side" id="side" aria-label="Tools">
     <a class="brand" href="#home" id="brandLink" aria-label="PocketTool home">
@@ -7186,6 +7224,7 @@
     var sm = document.querySelector('meta[name="pockettool-solo"]');
     var solo = (sm && sm.getAttribute("content")) || (/[?&]solo=1(&|$)/.test(location.search) && (/[?&]app=([a-z]+)/.exec(location.search) || [])[1]);
     var name = solo ? solo.charAt(0).toUpperCase() + solo.slice(1) : "PocketTool";
+    if (PT.android && window.PocketAndroid) return assets.filter(function (a) { return /\.apk$/i.test(a.name); })[0] || null;
     var p = platform(), rx = !isDesktop() ? /^pockettool\.html$/i : p === "win" ? new RegExp("^" + name + "-Setup.*\\.exe$", "i") : p === "linux" ? new RegExp("^" + name + "-.*\\.appimage$", "i") : null;
     return (rx && assets.filter(function (a) { return rx.test(a.name); })[0]) || null;
   }
@@ -7225,20 +7264,28 @@
     var btns = [].slice.call(document.querySelectorAll("#updBtn, #launchUpd"));
     btns.forEach(function (b) { b.disabled = true; b.textContent = "Checking…"; });
     var ctrl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 9000);
-    return fetch("https://api.github.com/repos/" + REPO + "/releases/latest", { headers: { Accept: "application/vnd.github+json" }, signal: ctrl ? ctrl.signal : undefined, cache: "no-store" })
+    var ANDROID_APP = !!(PT.android && window.PocketAndroid);
+    var CUR = ANDROID_APP && PT.androidVersion ? PT.androidVersion : VERSION;
+    return fetch("https://api.github.com/repos/" + REPO + (ANDROID_APP ? "/releases?per_page=30" : "/releases/latest"), { headers: { Accept: "application/vnd.github+json" }, signal: ctrl ? ctrl.signal : undefined, cache: "no-store" })
       .then(function (r) {
         if (r.status === 404) throw { friendly: "No published releases were found on GitHub yet, or the project is private." };
         if (r.status === 403 || r.status === 429) throw { friendly: "GitHub limits how often update checks can be made. Try again in an hour." };
         if (!r.ok) throw { friendly: "GitHub didn’t answer properly (error " + r.status + "). Try again later." };
         return r.json();
       }).then(function (rel) {
+        if (ANDROID_APP) {      // Android builds are published as android-v1.0.N releases, each with PocketTool.apk
+          rel = (rel || []).filter(function (x) { return !x.draft && /^android-v\d/.test(x.tag_name || ""); })[0];
+          if (!rel) throw { friendly: "No Android version has been published on GitHub yet." };
+          rel = Object.assign({}, rel, { tag_name: rel.tag_name.replace(/^android-/, "") });
+          VERSION = CUR;
+        }
         st.last = Date.now(); save();
         var latest = String(rel.tag_name || rel.name || "").replace(/^v/i, "");
         if (!parse(latest)) throw { friendly: "The latest release on GitHub doesn’t have a version number PocketTool understands." };
         if (newer(latest, VERSION)) {
           if (!manual && st.skip === latest) return;
           var asset = pickAsset(rel.assets);
-          var what = !isDesktop() ? "the web version" : platform() === "win" ? "the Windows installer" : platform() === "linux" ? "the Linux AppImage" : "";
+          var what = ANDROID_APP ? "the new app" : !isDesktop() ? "the web version" : platform() === "win" ? "the Windows installer" : platform() === "linux" ? "the Linux AppImage" : "";
           show({
             title: "PocketTool " + latest + " is available",
             msg: "You have version " + VERSION + ". " + (asset ? "Download " + what + ", then open it to update; your settings are kept." : "Open the release page to download the version for your computer."),
@@ -7328,6 +7375,12 @@
   };
   var APP_ORDER = ["lens", "folio", "reel", "kit", "cloak"];
   var APP = "pockettool";
+  var ANDROID = !!window.PocketAndroid || /[?&]platform=android(&|$)/.test(location.search);
+  PT.android = ANDROID;
+  var PICK = { pockettool: ["Pick a file", "From your phone, camera or Files. PocketTool opens the right app."],
+    lens: ["Pick an image", "From your gallery, camera or Files."], folio: ["Pick a PDF", "Or photos to turn into a PDF."],
+    reel: ["Pick a video or audio file", "From your gallery, music or Files."], kit: ["Pick a spreadsheet or text file", "Excel, CSV, JSON or TXT."],
+    cloak: ["Pick photos or PDFs to check", "Checking happens on your phone; nothing is uploaded."] };
   // A single app installed on its own (for example Folio.exe): set by the address, or built into the page
   var SOLO_META = (function () { var m = document.querySelector('meta[name="pockettool-solo"]'); return m ? (m.getAttribute("content") || "").trim() : ""; })();
   var SOLO = /[?&]solo=1(&|$)/.test(location.search) || !!SOLO_META;
@@ -7367,6 +7420,7 @@
     var sub = $("panel-home").querySelector(".sub"); if (sub) sub.textContent = a.sub;
     var ds = $("hdrop").querySelectorAll("strong, span:not(.dicon)"); if (ds[0]) ds[0].textContent = a.drop; if (ds[1]) ds[1].textContent = a.dropSub;
     $("launchHead").hidden = id !== "pockettool";
+    if (ANDROID && PICK[id]) { if (ds[0]) ds[0].textContent = PICK[id][0]; if (ds[1]) ds[1].textContent = PICK[id][1]; if (sub) sub.textContent = id === "pockettool" ? "Pick a file, share one to PocketTool from another app, or open an app." : a.sub.replace(/\bDrop\b/, "Pick"); }
     try { var q = id === "pockettool" ? location.pathname : "?app=" + id + (SOLO ? "&solo=1" : ""); history.replaceState(null, "", q + (location.hash || "")); } catch (e) {}
     document.body.classList.toggle("solo", SOLO);
     buildNav(); buildHome(); buildSwitch(); picked = []; showSuggest();
@@ -7508,7 +7562,33 @@
     markCurrent(); closeMenu();
     if (!quiet) setHash(id);
     window.scrollTo(0, 0);
+    updateBar();
   }
+  // ----- Android app: the bar at the top, the back button, files shared from other apps -----
+  function updateBar() {
+    if (!ANDROID) return;
+    var a = APPS[APP], t = tool(current), home = !t;
+    $("mIconUse").setAttribute("href", APP === "pockettool" ? "#pt-logo" : "#pt-logo-" + APP);
+    $("mTitle").textContent = t ? t.title : a.name;
+    $("mSub").textContent = t ? a.name : APP === "pockettool" ? "Everyday file tools" : a.cat;
+    var atStart = APP === "pockettool" && home && !picked.length;
+    $("mBack").setAttribute("aria-hidden", atStart ? "true" : "false"); $("mBack").tabIndex = atStart ? -1 : 0;
+    var colour = APP === "pockettool" ? "#1A2350" : a.side[0];
+    $("mbar").style.background = colour;
+    try { if (window.PocketAndroid && PocketAndroid.setBars) PocketAndroid.setBars(colour); } catch (e) {}
+  }
+  PT.androidBack = function () {
+    var dlg = document.querySelector("dialog[open]");
+    if (dlg) { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); return true; }
+    if (current !== "home") { go("home"); return true; }
+    if (picked.length) { picked = []; showSuggest(); updateBar(); return true; }
+    if (APP !== "pockettool") { setApp("pockettool"); return true; }
+    return false;
+  };
+  PT.androidReceive = function (files) {
+    if (!files || !files.length) return;
+    setApp("pockettool", true); go("home", true); pick(files); updateBar();
+  };
   PT.go = function (id) { go(id); };
   // keep the sidebar in step when the mode is switched inside the converter
   PT.navSync = function () {
@@ -7577,6 +7657,11 @@
     nb.textContent = a.name; cs.textContent = a.cat; cs.style.color = a.c[0]; t.appendChild(nb); t.appendChild(cs); h.appendChild(t);
     var p = document.createElement("p"); p.textContent = desc || a.desc;
     var b = document.createElement("button"); b.type = "button"; b.className = "appopen"; b.style.background = a.c[0]; b.textContent = label || "Open " + a.name; b.onclick = onClick;
+    if (ANDROID) {
+      d.onclick = onClick; d.setAttribute("role", "button"); d.tabIndex = 0; b.tabIndex = -1;
+      d.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } };
+      if (!desc) cs.textContent = a.cat + " · " + TOOLS.filter(function (x) { return x.group === a.group; }).length + " tools";
+    }
     d.appendChild(h); d.appendChild(p); d.appendChild(b); return d;
   }
   function buildHome() {
@@ -7586,6 +7671,14 @@
       var grid0 = document.createElement("div"); grid0.className = "appcards";
       APP_ORDER.forEach(function (id) { grid0.appendChild(appCard(id, null, null, function () { openApp(id); })); });
       box.appendChild(hh); box.appendChild(grid0);
+      if (ANDROID) {
+        var f = document.createElement("div"); f.className = "mfoot";
+        var v = document.createElement("span"), m = document.querySelector('meta[name="pockettool-version"]');
+        v.textContent = "Everything stays on this phone. Version " + (PT.androidVersion || (m ? m.getAttribute("content") : ""));
+        var u = document.createElement("button"); u.type = "button"; u.className = "ghostbtn"; u.textContent = "Check for updates";
+        u.onclick = function () { if (PT.checkUpdates) PT.checkUpdates(true); };
+        f.appendChild(v); f.appendChild(u); box.appendChild(f);
+      }
       return;
     }
     GROUPS.filter(function (g) { return APPS[APP].group === g; }).forEach(function (g) {
@@ -7709,7 +7802,7 @@
       box.appendChild(p);
     }
   }
-  function pick(files) { picked = [].slice.call(files); showSuggest(); }
+  function pick(files) { picked = [].slice.call(files); showSuggest(); updateBar(); }
   $("hdrop").onclick = function () { $("hfile").click(); };
   $("hdrop").onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("hfile").click(); } };
   $("hfile").onchange = function () { if (this.files.length) pick(this.files); this.value = ""; };
@@ -7761,6 +7854,21 @@
   });
   $("hResetSettings").onclick = function () { try { localStorage.removeItem(KEY); } catch (e) {} setHash("home"); location.reload(); };
 
+  if (ANDROID) {
+    document.body.classList.add("android"); $("mbar").hidden = false;
+    $("mBack").onclick = function () { PT.androidBack(); };
+    try { if (window.PocketAndroid && PocketAndroid.version) PT.androidVersion = PocketAndroid.version(); } catch (e) {}
+    // Phone wording for the page's fixed text: tap rather than click, phone rather than computer, no dropping
+    var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      var t = n.parentNode && n.parentNode.nodeName; return t === "SCRIPT" || t === "STYLE" ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+    for (var node; (node = walk.nextNode());) {
+      var v = node.nodeValue, w = v.replace(/, drop it here, or paste from the clipboard/g, " or paste from the clipboard").replace(/,? or drop (?:it|them|one|files?) (?:here|on (?:it|the page))/g, "")
+        .replace(/\bDouble-click\b/g, "Double-tap").replace(/\bdouble-click\b/g, "double-tap").replace(/\bclick the image\b/g, "tap the image").replace(/\bClick (any|a|the|on)\b/g, "Tap $1").replace(/\bClick the image\b/g, "Tap the image")
+        .replace(/\bClick to (choose|pick)/g, "Tap to $1").replace(/\bclick to (choose|pick)/g, "tap to $1").replace(/\bthen click on\b/g, "then tap")
+        .replace(/\b(this|your) computer\b/g, "$1 phone").replace(/\bon your computer\b/g, "on your phone");
+      if (w !== v) node.nodeValue = w;
+    }
+  }
   decorate();
   var fav0 = document.querySelector('link[rel="icon"]'); if (fav0) fav0.dataset.orig = fav0.href;
   var startApp = SOLO_META && APPS[SOLO_META] ? SOLO_META : (/[?&]app=([a-z]+)/.exec(location.search) || [])[1];
@@ -7776,6 +7884,80 @@
   });
 })();
 </script>
+<script>
+(function () {
+  "use strict";
+  // ===== Android app: saving, sharing and files from other apps (only inside the app) =====
+  var A = window.PocketAndroid, PT = window.PT;
+  if (!A || !PT) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var CHUNK = 768 * 1024, last = null, hideTimer = 0;
+
+  function b64(blob) {
+    return new Promise(function (res, rej) {
+      var r = new FileReader();
+      r.onload = function () { var s = String(r.result); res(s.slice(s.indexOf(",") + 1)); };
+      r.onerror = function () { rej(r.error); };
+      r.readAsDataURL(blob);
+    });
+  }
+  function guessType(name, blob) {
+    if (blob.type) return blob.type;
+    var e = (/\.([a-z0-9]+)$/i.exec(name) || [])[1] || "";
+    return { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", pdf: "application/pdf", zip: "application/zip",
+      mp4: "video/mp4", webm: "video/webm", mp3: "audio/mpeg", m4a: "audio/mp4", wav: "audio/wav", csv: "text/csv", json: "application/json",
+      xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", svg: "image/svg+xml", ico: "image/x-icon", ics: "text/calendar", txt: "text/plain" }[e.toLowerCase()] || "application/octet-stream";
+  }
+  // Hand the file to the app in pieces, so large videos don't need one huge string
+  function send(blob, name, mode) {
+    var id = A.saveBegin(), off = 0;
+    function next() {
+      if (off >= blob.size) return Promise.resolve(A.saveEnd(id, name, guessType(name, blob), mode));
+      var part = blob.slice(off, off + CHUNK); off += CHUNK;
+      return b64(part).then(function (s) { A.saveChunk(id, s); return next(); });
+    }
+    return next().catch(function (e) { try { A.saveCancel(id); } catch (x) {} throw e; });
+  }
+  function snack(msg, canShare) {
+    $("mSnackMsg").textContent = msg; $("mSnackShare").hidden = !canShare; $("mSnack").hidden = false;
+    clearTimeout(hideTimer); hideTimer = setTimeout(function () { $("mSnack").hidden = true; }, 6000);
+  }
+  function save(blob, name) {
+    last = { blob: blob, name: name };
+    snack("Saving " + name + "…", false);
+    send(blob, name, "save").then(function (where) {
+      if (where && String(where).indexOf("error:") === 0) throw new Error(String(where).slice(6));
+      snack("Saved to " + where, true);
+    }).catch(function (e) { snack("Couldn’t save: " + (e && e.message ? e.message : e), false); });
+  }
+  $("mSnackShare").onclick = function () {
+    if (!last) return;
+    $("mSnack").hidden = true;
+    send(last.blob, last.name, "share").catch(function (e) { snack("Couldn’t share: " + (e && e.message ? e.message : e), false); });
+  };
+  // Every tool saves by clicking a download link; inside the app, those go to the phone's storage instead
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[download]") : null;
+    if (!a || !/^(blob:|data:)/.test(a.href)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var name = a.getAttribute("download") || "PocketTool file";
+    fetch(a.href).then(function (r) { return r.blob(); }).then(function (b) { save(b, name); })
+      .catch(function () { snack("Couldn’t save this file.", false); });
+  }, true);
+  // Files shared to PocketTool from another app (served to the page by the app at /shared/<n>)
+  window.__pocketShared = function (list) {
+    if (!list || !list.length) return;
+    snack("Opening " + (list.length === 1 ? list[0].name : list.length + " files") + "…", false);
+    Promise.all(list.map(function (x) {
+      return fetch(x.url).then(function (r) { if (!r.ok) throw new Error("couldn’t read " + x.name); return r.blob(); })
+        .then(function (b) { return new File([b], x.name, { type: x.type || b.type, lastModified: Date.now() }); });
+    })).then(function (files) { $("mSnack").hidden = true; PT.androidReceive(files); })
+      .catch(function (e) { snack("Couldn’t open: " + e.message, false); });
+  };
+  try { A.pageReady(); } catch (e) {}
+})();
+</script>
+
 <script>
 (function () {
   "use strict";
