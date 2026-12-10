@@ -1,5 +1,17 @@
 # Changes
 
+## Android 1.1
+
+- Tools are laid out for a phone: what you're working on first, settings below, and the main button, Share and Save fixed at the bottom.
+- Reel trims, compresses, converts to MP4 and extracts audio (M4A) on the phone's own video hardware: much faster, and long videos no longer run out of memory. GIF, MP3, WAV and WebM still use the standard video engine.
+- Take a photo (PocketTool home, Lens, Cloak) and Scan a document (PocketTool home, Folio): Google's on-device scanner finds the page edges, straightens them and builds a PDF.
+- Remove background asks before downloading its AI model, says how big it is, warns on mobile data, and starts with the lighter People, quick model on phones without a usable graphics card.
+- Saving is much faster for big files: files go to Android as binary data where the phone supports it.
+- Long-press the PocketTool icon for Scan, Lens, Folio and Reel shortcuts.
+- Each app's home shows your recently used tools.
+- Batch tools save separate files rather than a ZIP by default.
+- A fixed link always downloads the newest APK.
+
 ## Android 1.0
 
 - New: PocketTool for Android. The same five apps and all their tools, laid out for a phone: a top bar with a back button, app tiles, tool grids and large buttons.

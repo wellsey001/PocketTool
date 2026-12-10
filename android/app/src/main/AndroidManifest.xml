@@ -4,6 +4,8 @@
     <!-- Internet only for things not bundled: the AI background remover's models (downloaded the
          first time it's used), update checks, and UK bank holiday updates. Files never leave the phone. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Only to warn before a large AI model downloads over mobile data -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
         android:allowBackup="true"
@@ -24,6 +26,12 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Long-press shortcuts on the app icon -->
+            <intent-filter>
+                <action android:name="com.wellsey.pockettool.OPEN_APP" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <!-- "Share" from the gallery, Files and other apps -->
             <intent-filter android:label="@string/share_label">
                 <action android:name="android.intent.action.SEND" />

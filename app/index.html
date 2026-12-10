@@ -577,6 +577,21 @@
   body.android #hAll .card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 96px; border-radius: 16px; }
   body.android #hAll .card small { display: none; }
   body.android .go { min-height: 50px; border-radius: 14px; }
+  /* tools: what you're working on first, settings below, main buttons fixed at the bottom */
+  body.android .layout { display: flex; flex-direction: column; gap: 16px; }
+  body.android .layout > .panel { order: 2; }
+  body.android [data-mirrored] { position: absolute !important; left: -9999px !important; top: auto !important; }
+  body.android.has-mact main { padding-bottom: 104px; }
+  .mact { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; display: flex; gap: 10px; padding: 12px 16px 16px; background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(24,32,58,.08); }
+  .mact button { flex: 1; min-height: 50px; font: inherit; font-size: 1rem; font-weight: 600; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 12px; }
+  .mact button.main { flex: 1.4; background: var(--accent); border-color: var(--accent); color: var(--accent-ink, #fff); }
+  .mact button:disabled { opacity: .55; }
+  .mact button svg { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  body.android .msnack { bottom: 16px; }
+  body.android.has-mact .msnack { bottom: 96px; }
+  .mcap { display: flex; gap: 10px; margin: 12px 0 4px; }
+  .mcap button { flex: 1; min-height: 50px; font: inherit; font-weight: 600; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .mcap svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .mfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 22px; color: var(--muted); font-size: .86rem; }
   .msnack { position: fixed; left: 12px; right: 12px; bottom: 16px; z-index: 40; display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 16px; border-radius: 14px; background: #18203A; color: #fff; box-shadow: 0 8px 28px rgba(0,0,0,.3); font-size: .92rem; }
   .msnack span { flex: 1; }
@@ -596,6 +611,7 @@
   <svg class="micon" viewBox="0 0 64 64" aria-hidden="true"><use id="mIconUse" href="#pt-logo"/></svg>
   <div class="mtitles"><b id="mTitle">PocketTool</b><span id="mSub">Everyday file tools</span></div>
 </header>
+<div class="mact" id="mAct" hidden></div>
 <div class="msnack" id="mSnack" role="status" hidden><span id="mSnackMsg"></span><button type="button" id="mSnackShare">Share</button></div>
 <div class="shell">
   <aside class="side" id="side" aria-label="Tools">
@@ -4373,6 +4389,23 @@
 
   // ----- running the AI -----
   $("bRun").onclick = function () {
+    if (window.PT.android && window.PT.mobileConfirm && src && !busy) {
+      var okKey = "pockettool:bgok:" + subj, ok = false;
+      try { ok = localStorage.getItem(okKey) === "1"; } catch (e) {}
+      if (!ok) {
+        var size = { people: "25 MB", standard: navigator.gpu ? "120 MB" : "245 MB", best: "520 MB" }[subj] || "a few hundred MB", metered = false;
+        try { metered = !!(window.PocketAndroid && PocketAndroid.isMetered && PocketAndroid.isMetered()); } catch (e) {}
+        window.PT.mobileConfirm("Download the AI model?",
+          "Remove background downloads this AI model once (about " + size + ") and keeps it on your phone." +
+          (metered ? " You’re on mobile data, so Wi-Fi is recommended." : "") + (subj !== "people" ? " People, quick is a much smaller download if your photo is of a person." : ""),
+          "Download", "Not now").then(function (yes) {
+            if (!yes) return;
+            try { localStorage.setItem(okKey, "1"); } catch (e) {}
+            $("bRun").click();
+          });
+        return;
+      }
+    }
     if (window.PT.packages && !window.PT.packages.ready()) {
       window.PT.packages.ensure().then(function (ok) { if (ok) $("bRun").click(); else note("Remove background needs the extra packages. You can download them from the PocketTool launcher.", true); });
       return;
@@ -7113,8 +7146,60 @@
     $("mdRun").disabled = on; $("mdStop").hidden = !on; $("mdProg").hidden = !on;
     if (!on) sync();
   }
+  // ----- Android: the phone's video hardware (Media3) does MP4 and M4A jobs; everything else uses the video engine -----
+  function nativePlan(o) {
+    var A = window.PocketAndroid;
+    if (!A || !A.mediaSource || !S.file || S.noNativeFor === S.file) return null;
+    var src = ""; try { src = A.mediaSource(S.file.name, S.file.size); } catch (e) {}
+    if (!src) return null;
+    var range = o.mode === "trim" || o.useRange, len = range ? Math.max(0.1, o.end - o.start) : o.dur;
+    var p = { source: src, startMs: range ? Math.round(o.start * 1000) : 0, endMs: range ? Math.round(o.end * 1000) : 0, removeAudio: false, removeVideo: false, height: 0, bitrate: 0, ext: "mp4" };
+    if (S.isAudio) return null;
+    if (o.mode === "trim") {}
+    else if (o.mode === "convert") { if (o.convTo !== "mp4") return null; }
+    else if (o.mode === "audio") { if (o.audFmt !== "m4a") return null; p.ext = "m4a"; p.removeVideo = true; }
+    else if (o.mode === "compress") {
+      p.removeAudio = !!o.mute;
+      var w = S.width, h = S.height, shortSide = Math.min(w, h) || 0, res = +o.res || 0, target = res && shortSide > res ? res : (shortSide || 720);
+      if (res && shortSide > res && w && h) p.height = h <= w ? res : Math.round(res * h / w / 2) * 2;
+      if (o.goal === "size") {
+        if (!(len > 0)) return null;
+        p.bitrate = Math.max(150000, Math.round(o.sizeMB * 8 * 1048576 * 0.92 / len - (o.mute ? 0 : 128000)));
+      } else {
+        var bpp = { high: 0.14, balanced: 0.09, small: 0.055 }[o.q] || 0.09;
+        p.bitrate = Math.round(target * target * 16 / 9 * 30 * bpp);
+      }
+    } else return null;
+    p.mime = p.ext === "m4a" ? "audio/mp4" : "video/mp4"; p.len = len;
+    return p;
+  }
+  function runNative(p) {
+    setBusy(true); clearResult(); $("mdProgFill").style.width = "0%";
+    note("Using your phone’s video hardware."); status("Working…");
+    S.native = p; S.nativeT0 = Date.now();
+    S.nativeJob = window.PocketAndroid.mediaRun(JSON.stringify(p));
+  }
+  window.__pocketMedia = function (job, ev) {
+    if (!S.nativeJob || job !== S.nativeJob) return;
+    if (ev.progress != null && !ev.done) { setProgress(ev.progress / 100); return; }
+    S.nativeJob = null;
+    if (ev.done) {
+      var p = S.native;
+      fetch(ev.url).then(function (r) { if (!r.ok) throw new Error("the result couldn’t be read"); return r.blob(); }).then(function (b) {
+        showResult(new Blob([b], { type: p.mime }), { ext: p.ext, mime: p.mime, len: p.len, note: "" }, (Date.now() - S.nativeT0) / 1000);
+      }).catch(function (e) { note("Couldn’t finish: " + e.message, true); }).then(function () { setBusy(false); });
+      return;
+    }
+    setBusy(false);
+    if (ev.cancelled) { note("Stopped."); return; }
+    S.noNativeFor = S.file;      // try the video engine instead, for this file
+    note("Your phone’s video hardware couldn’t do this (" + (ev.error || "unknown problem") + "). Trying the standard video engine…");
+    setTimeout(function () { $("mdRun").click(); }, 50);
+  };
   $("mdRun").onclick = function () {
     if (!S.file || S.busy) return;
+    var np = nativePlan(options());
+    if (np) { runNative(np); return; }
     var plan;
     setBusy(true); clearResult(); note(""); $("mdProgFill").style.width = "0%";
     var needLen = S.mode === "compress" && S.goal === "size" && !S.dur;
@@ -7142,6 +7227,7 @@
     }).then(function () { S.stopped = false; setBusy(false); });
   };
   $("mdStop").onclick = function () {
+    if (S.nativeJob) { try { window.PocketAndroid.mediaCancel(S.nativeJob); } catch (e) {} return; }
     if (!S.ff) return;
     S.stopped = true;
     try { S.ff.terminate(); } catch (e) {}
@@ -7562,6 +7648,7 @@
     markCurrent(); closeMenu();
     if (!quiet) setHash(id);
     window.scrollTo(0, 0);
+    if (ANDROID) { noteRecent(t); if (!t) buildHome(); }
     updateBar();
   }
   // ----- Android app: the bar at the top, the back button, files shared from other apps -----
@@ -7575,6 +7662,7 @@
     $("mBack").setAttribute("aria-hidden", atStart ? "true" : "false"); $("mBack").tabIndex = atStart ? -1 : 0;
     var colour = APP === "pockettool" ? "#1A2350" : a.side[0];
     $("mbar").style.background = colour;
+    updateCapture();
     try { if (window.PocketAndroid && PocketAndroid.setBars) PocketAndroid.setBars(colour); } catch (e) {}
   }
   PT.androidBack = function () {
@@ -7585,6 +7673,25 @@
     if (APP !== "pockettool") { setApp("pockettool"); return true; }
     return false;
   };
+  PT.androidPick = function (files) {      // a photo or scan taken from inside an app stays in that app
+    if (!files || !files.length) return;
+    go("home", true); pick(files); updateBar();
+  };
+  PT.androidOpenApp = function (id) { if (APPS[id] && id !== "pockettool") openApp(id); else if (id === "pockettool") setApp("pockettool"); };
+  // recently used tools, per app
+  function recents(app) { try { return JSON.parse(localStorage.getItem("pockettool:recent:" + app) || "[]").filter(function (x) { return tool(x) && appOfTool(tool(x)) === app; }); } catch (e) { return []; } }
+  function noteRecent(t) {
+    if (!ANDROID || !t) return;
+    var app = appOfTool(t), list = recents(app).filter(function (x) { return x !== t.id; });
+    list.unshift(t.id); try { localStorage.setItem("pockettool:recent:" + app, JSON.stringify(list.slice(0, 3))); } catch (e) {}
+  }
+  function updateCapture() {
+    var box = $("mCap"); if (!box) return;
+    var show = current === "home" && !picked.length;
+    $("mPhoto").hidden = !(show && /^(pockettool|lens|cloak)$/.test(APP));
+    $("mScan").hidden = !(show && /^(pockettool|folio)$/.test(APP));
+    box.hidden = $("mPhoto").hidden && $("mScan").hidden;
+  }
   PT.androidReceive = function (files) {
     if (!files || !files.length) return;
     setApp("pockettool", true); go("home", true); pick(files); updateBar();
@@ -7680,6 +7787,15 @@
         f.appendChild(v); f.appendChild(u); box.appendChild(f);
       }
       return;
+    }
+    if (ANDROID) {
+      var rec = recents(APP);
+      if (rec.length) {
+        var rh = document.createElement("h3"); rh.className = "grouph"; rh.textContent = "Recent";
+        var rg = document.createElement("div"); rg.className = "cards";
+        rec.forEach(function (id) { var t = tool(id); rg.appendChild(card(t, "", function () { go(t.id); })); });
+        box.appendChild(rh); box.appendChild(rg);
+      }
     }
     GROUPS.filter(function (g) { return APPS[APP].group === g; }).forEach(function (g) {
       var h = document.createElement("h3"); h.className = "grouph"; h.textContent = "All " + APPS[APP].name + " tools";
@@ -7837,6 +7953,10 @@
     var v = saved[attr]; if (v === undefined) return;
     var b = document.querySelector("[" + attr + '="' + v + '"]'); if (b && !b.disabled) b.click();
   });
+  if (ANDROID) {
+    if (saved["data-subj"] === undefined && !navigator.gpu) { var pq = document.querySelector('[data-subj="people"]'); if (pq) pq.click(); }
+    ["kZip", "btZip", "pcZip", "vZip"].forEach(function (id) { if (saved[id] === undefined && $(id)) $(id).checked = false; });
+  }
   restoring = false;
   function remember(e) {
     if (restoring) return;
@@ -7857,6 +7977,14 @@
   if (ANDROID) {
     document.body.classList.add("android"); $("mbar").hidden = false;
     $("mBack").onclick = function () { PT.androidBack(); };
+    // Take a photo / Scan a document, under the Pick a file area
+    var cap = document.createElement("div"); cap.className = "mcap"; cap.id = "mCap";
+    cap.innerHTML = '<button type="button" id="mPhoto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Take a photo</button>' +
+      '<button type="button" id="mScan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>Scan a document</button>';
+    $("hdrop").parentNode.insertBefore(cap, $("hdrop").nextSibling);
+    $("mPhoto").onclick = function () { try { PocketAndroid.takePhoto(); } catch (e) {} };
+    $("mScan").onclick = function () { try { PocketAndroid.scanDocument(); } catch (e) {} };
+    if (!window.PocketAndroid || !PocketAndroid.takePhoto) cap.remove();
     try { if (window.PocketAndroid && PocketAndroid.version) PT.androidVersion = PocketAndroid.version(); } catch (e) {}
     // Phone wording for the page's fixed text: tap rather than click, phone rather than computer, no dropping
     var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
@@ -7908,8 +8036,29 @@
       mp4: "video/mp4", webm: "video/webm", mp3: "audio/mpeg", m4a: "audio/mp4", wav: "audio/wav", csv: "text/csv", json: "application/json",
       xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", svg: "image/svg+xml", ico: "image/x-icon", ics: "text/calendar", txt: "text/plain" }[e.toLowerCase()] || "application/octet-stream";
   }
-  // Hand the file to the app in pieces, so large videos don't need one huge string
+  // Fast route: the file goes to the app as binary messages (window.PocketBin), one save at a time
+  var BIN = 4 * 1024 * 1024, queue = Promise.resolve(), binWaiting = null;
+  var hasBin = false; try { hasBin = !!(A.binarySaves && A.binarySaves() && window.PocketBin); } catch (e) {}
+  if (hasBin) window.PocketBin.onmessage = function (e) { var w = binWaiting; binWaiting = null; if (w) w(String(e.data)); };
+  function sendBinary(blob, name, mode) {
+    var job = queue.then(function () {
+      return new Promise(function (resolve, reject) {
+        var off = 0;
+        binWaiting = resolve;
+        window.PocketBin.postMessage(JSON.stringify({ op: "begin" }));
+        (function next() {
+          if (off >= blob.size) { window.PocketBin.postMessage(JSON.stringify({ op: "end", name: name, mime: guessType(name, blob), mode: mode })); return; }
+          var part = blob.slice(off, off + BIN); off += BIN;
+          part.arrayBuffer().then(function (buf) { window.PocketBin.postMessage(buf); next(); }, function (e) { binWaiting = null; reject(e); });
+        })();
+      });
+    });
+    queue = job.catch(function () {});
+    return job;
+  }
+  // Fallback: the file goes to the app in text pieces, so large videos don't need one huge string
   function send(blob, name, mode) {
+    if (hasBin) return sendBinary(blob, name, mode);
     var id = A.saveBegin(), off = 0;
     function next() {
       if (off >= blob.size) return Promise.resolve(A.saveEnd(id, name, guessType(name, blob), mode));
@@ -7940,20 +8089,82 @@
     var a = e.target && e.target.closest ? e.target.closest("a[download]") : null;
     if (!a || !/^(blob:|data:)/.test(a.href)) return;
     e.preventDefault(); e.stopImmediatePropagation();
-    var name = a.getAttribute("download") || "PocketTool file";
-    fetch(a.href).then(function (r) { return r.blob(); }).then(function (b) { save(b, name); })
+    var name = a.getAttribute("download") || "PocketTool file", mode = PT.nextSaveMode || "save";
+    PT.nextSaveMode = null;
+    fetch(a.href).then(function (r) { return r.blob(); }).then(function (b) {
+      if (mode === "share") { last = { blob: b, name: name }; send(b, name, "share").catch(function (e) { snack("Couldn’t share: " + (e && e.message ? e.message : e), false); }); }
+      else save(b, name);
+    })
       .catch(function () { snack("Couldn’t save this file.", false); });
   }, true);
   // Files shared to PocketTool from another app (served to the page by the app at /shared/<n>)
-  window.__pocketShared = function (list) {
+  window.__pocketShared = function (list, opts) {
+    var stay = !!(opts && opts.stay);
     if (!list || !list.length) return;
     snack("Opening " + (list.length === 1 ? list[0].name : list.length + " files") + "…", false);
     Promise.all(list.map(function (x) {
       return fetch(x.url).then(function (r) { if (!r.ok) throw new Error("couldn’t read " + x.name); return r.blob(); })
         .then(function (b) { return new File([b], x.name, { type: x.type || b.type, lastModified: Date.now() }); });
-    })).then(function (files) { $("mSnack").hidden = true; PT.androidReceive(files); })
+    })).then(function (files) { $("mSnack").hidden = true; (stay ? PT.androidPick : PT.androidReceive)(files); })
       .catch(function (e) { snack("Couldn’t open: " + e.message, false); });
   };
+  PT.mobileConfirm = function (title, msg, yes, no) {
+    return new Promise(function (resolve) {
+      var d = document.createElement("dialog"); d.className = "upd";
+      var h = document.createElement("h2"); h.textContent = title;
+      var m = document.createElement("p"); m.textContent = msg;
+      var row = document.createElement("div"); row.className = "btns";
+      var y = document.createElement("button"); y.type = "button"; y.className = "go"; y.style.marginTop = "0"; y.textContent = yes;
+      var n = document.createElement("button"); n.type = "button"; n.className = "ghostbtn"; n.textContent = no;
+      row.appendChild(y); row.appendChild(n); d.appendChild(h); d.appendChild(m); d.appendChild(row); document.body.appendChild(d);
+      function done(v) { if (d.open) d.close(); d.remove(); resolve(v); }
+      y.onclick = function () { done(true); }; n.onclick = function () { done(false); };
+      d.addEventListener("cancel", function (e) { e.preventDefault(); done(false); });
+      if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+    });
+  };
+
+  // ----- the fixed bar at the bottom of each tool: its main button, plus Share and Save -----
+  var SAVE = /^(Save|Download)\b/i, raf = 0, mirrored = [];
+  function shown(el) { return !el.closest("[hidden]") && !el.closest("dialog") && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden"; }
+  function icon(path) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>'; }
+  function proxy(cls, label, svg, disabled, onClick) {
+    var b = document.createElement("button"); b.type = "button"; b.className = cls; b.disabled = !!disabled;
+    b.innerHTML = svg || ""; b.appendChild(document.createTextNode(label)); b.onclick = onClick; return b;
+  }
+  function mirror() {
+    raf = 0;
+    var bar = $("mAct"), tab = document.body.dataset.tab, sec = tab && tab !== "home" ? $("panel-" + tab) : null;
+    mirrored.forEach(function (el) { el.removeAttribute("data-mirrored"); }); mirrored = [];
+    var main = null, saveBtn = null, saves = [];
+    if (sec && !document.querySelector("dialog[open]")) {
+      [].forEach.call(sec.querySelectorAll("button"), function (b) {
+        if (!shown(b) || b.closest(".mact") || b.classList.contains("linkbtn")) return;
+        var t = b.textContent.trim();
+        if (SAVE.test(t)) saves.push(b);
+        else if (!main && b.classList.contains("go")) main = b;
+      });
+      // "Save all" when there is one; otherwise a single Save button (several per-file ones stay in the list)
+      saveBtn = saves.filter(function (b) { return /\ball\b/i.test(b.textContent); })[0] || (saves.length === 1 ? saves[0] : null);
+    }
+    bar.innerHTML = "";
+    if (main && saveBtn) main = null;      // once there's a result, the bar is for Share and Save; the run button stays in the settings
+    if (main) { main.setAttribute("data-mirrored", ""); mirrored.push(main);
+      bar.appendChild(proxy(saveBtn ? "" : "main", main.textContent.trim(), "", main.disabled, function () { main.click(); })); }
+    if (saveBtn) { saveBtn.setAttribute("data-mirrored", ""); mirrored.push(saveBtn);
+      bar.appendChild(proxy("", "Share", icon("M18 8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18 20.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"), saveBtn.disabled,
+        function () { PT.nextSaveMode = "share"; setTimeout(function () { PT.nextSaveMode = null; }, 15000); saveBtn.click(); }));
+      bar.appendChild(proxy("main", saveBtn.textContent.trim(), icon("M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"), saveBtn.disabled, function () { saveBtn.click(); })); }
+    var on = bar.children.length > 0;
+    bar.hidden = !on; document.body.classList.toggle("has-mact", on);
+  }
+  function soon() { if (!raf) raf = requestAnimationFrame(mirror); }
+  new MutationObserver(function (list) {
+    for (var i = 0; i < list.length; i++) { var n = list[i].target; if (n && n.nodeType === 1 && n.closest && n.closest("#mAct")) continue; soon(); return; }
+  }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["hidden", "disabled", "class", "data-tab", "open"] });
+  window.addEventListener("hashchange", soon);
+  soon();
+
   try { A.pageReady(); } catch (e) {}
 })();
 </script>

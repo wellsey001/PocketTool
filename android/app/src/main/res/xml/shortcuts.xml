@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="scan" android:enabled="true" android:icon="@drawable/ic_shortcut_scan"
+        android:shortcutShortLabel="@string/sc_scan" android:shortcutLongLabel="@string/sc_scan_long">
+        <intent android:action="com.wellsey.pockettool.OPEN_APP"
+            android:targetPackage="com.wellsey.pockettool" android:targetClass="com.wellsey.pockettool.MainActivity">
+            <extra android:name="app" android:value="folio" />
+            <extra android:name="do" android:value="scan" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="lens" android:enabled="true" android:icon="@drawable/ic_shortcut_lens"
+        android:shortcutShortLabel="@string/sc_lens" android:shortcutLongLabel="@string/sc_lens_long">
+        <intent android:action="com.wellsey.pockettool.OPEN_APP"
+            android:targetPackage="com.wellsey.pockettool" android:targetClass="com.wellsey.pockettool.MainActivity">
+            <extra android:name="app" android:value="lens" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="folio" android:enabled="true" android:icon="@drawable/ic_shortcut_folio"
+        android:shortcutShortLabel="@string/sc_folio" android:shortcutLongLabel="@string/sc_folio_long">
+        <intent android:action="com.wellsey.pockettool.OPEN_APP"
+            android:targetPackage="com.wellsey.pockettool" android:targetClass="com.wellsey.pockettool.MainActivity">
+            <extra android:name="app" android:value="folio" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="reel" android:enabled="true" android:icon="@drawable/ic_shortcut_reel"
+        android:shortcutShortLabel="@string/sc_reel" android:shortcutLongLabel="@string/sc_reel_long">
+        <intent android:action="com.wellsey.pockettool.OPEN_APP"
+            android:targetPackage="com.wellsey.pockettool" android:targetClass="com.wellsey.pockettool.MainActivity">
+            <extra android:name="app" android:value="reel" />
+        </intent>
+    </shortcut>
+</shortcuts>

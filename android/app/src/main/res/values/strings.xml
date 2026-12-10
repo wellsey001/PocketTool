@@ -2,4 +2,12 @@
     <string name="app_name">PocketTool</string>
     <string name="share_label">PocketTool</string>
     <string name="share_with">Share with</string>
+    <string name="sc_lens">Lens</string>
+    <string name="sc_lens_long">Lens: image tools</string>
+    <string name="sc_folio">Folio</string>
+    <string name="sc_folio_long">Folio: PDF tools</string>
+    <string name="sc_reel">Reel</string>
+    <string name="sc_reel_long">Reel: video and audio</string>
+    <string name="sc_scan">Scan</string>
+    <string name="sc_scan_long">Scan a document</string>
 </resources>

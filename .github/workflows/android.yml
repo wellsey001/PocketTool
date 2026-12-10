@@ -82,3 +82,15 @@ jobs:
             --title "PocketTool for Android 1.0.${{ github.run_number }}" \
             --notes "Built from ${GITHUB_SHA::7}. On your phone, tap PocketTool.apk below to download and install it." \
             --latest=false
+
+      - name: Update the "always the newest" download link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # https://github.com/<owner>/<repo>/releases/download/android-latest/PocketTool.apk always gives the newest APK
+          if ! gh release view android-latest >/dev/null 2>&1; then
+            gh release create android-latest --target "$GITHUB_SHA" --latest=false \
+              --title "PocketTool for Android: newest version" \
+              --notes "This always holds the newest PocketTool.apk. On your phone, tap PocketTool.apk below to install or update."
+          fi
+          gh release upload android-latest PocketTool.apk --clobber
