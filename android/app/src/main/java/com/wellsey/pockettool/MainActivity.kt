@@ -538,6 +538,12 @@ class MainActivity : ComponentActivity() {
         } catch (_: Exception) { "" }
 
         @JavascriptInterface
+        fun openingOn(): Boolean = Opening.isOn(this@MainActivity)
+
+        @JavascriptInterface
+        fun setOpening(on: Boolean) = Opening.setOn(this@MainActivity, on)
+
+        @JavascriptInterface
         fun pageReady() {
             main.post {
                 pageReady = true

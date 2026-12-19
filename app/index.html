@@ -7985,6 +7985,14 @@
     $("mPhoto").onclick = function () { try { PocketAndroid.takePhoto(); } catch (e) {} };
     $("mScan").onclick = function () { try { PocketAndroid.scanDocument(); } catch (e) {} };
     if (!window.PocketAndroid || !PocketAndroid.takePhoto) cap.remove();
+    // The phone's opening animation can be turned off at the bottom of the home page
+    if (window.PocketAndroid && PocketAndroid.setOpening) {
+      var about = $("hResetSettings").parentNode, box = document.createElement("div");
+      box.innerHTML = '<h3 class="grouph">Settings</h3><label class="check"><input type="checkbox"><span>Opening animation<small>Plays when you open PocketTool.</small></span></label>';
+      var tick = box.querySelector("input"); tick.checked = PocketAndroid.openingOn();
+      tick.onchange = function () { PocketAndroid.setOpening(tick.checked); };
+      about.parentNode.insertBefore(box, about);
+    }
     try { if (window.PocketAndroid && PocketAndroid.version) PT.androidVersion = PocketAndroid.version(); } catch (e) {}
     // Phone wording for the page's fixed text: tap rather than click, phone rather than computer, no dropping
     var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
