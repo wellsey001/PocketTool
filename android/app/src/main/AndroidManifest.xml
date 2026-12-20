@@ -7,6 +7,10 @@
     <!-- Only to warn before a large AI model downloads over mobile data -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
+    <queries>
+        <package android:name="com.wellsey.knockoff" />
+    </queries>
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -69,5 +73,11 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+        <!-- The link with Knock-Off: backups, the shared look, search and crash reports. It checks the caller is Knock-Off. -->
+        <provider
+            android:name="com.wellsey.pockettool.Suite"
+            android:authorities="com.wellsey.pockettool.suite"
+            android:exported="true"
+            android:initOrder="1000" />
     </application>
 </manifest>
